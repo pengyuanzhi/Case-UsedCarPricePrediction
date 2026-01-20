@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二手车价格预测项目文档</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 5px solid #764ba2;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .mermaid {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #e83e8c;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background: transparent;
+            color: #f8f8f2;
+            padding: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 2px solid #e0e0e0;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        .toc ul {
+            list-style-type: none;
+        }
+
+        .toc li a {
+            color: #333;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+        }
+
+        .toc li a:hover {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 二手车价格预测项目文档</h1>
+        <p class="subtitle">基于机器学习的二手车交易价格预测系统</p>
+
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ul>
+                <li><a href="#overview">1. 项目概述</a></li>
+                <li><a href="#architecture">2. 系统架构</a></li>
+                <li><a href="#data">3. 数据说明</a></li>
+                <li><a href="#workflow">4. 工作流程</a></li>
+                <li><a href="#features">5. 特征工程</a></li>
+                <li><a href="#models">6. 模型说明</a></li>
+                <li><a href="#results">7. 模型性能</a></li>
+                <li><a href="#usage">8. 使用说明</a></li>
+            </ul>
+        </div>
+
+        <section id="overview">
+            <h2>📊 项目概述</h2>
+            <p>本项目是一个完整的机器学习工程实践案例，使用中国二手车交易数据集，通过多种梯度提升算法（XGBoost、LightGBM、CatBoost）进行价格预测。项目展示了从数据探索、特征工程、模型训练到模型融合的完整数据科学流程。</p>
+
+            <div class="info-box">
+                <strong>💡 核心亮点：</strong>
+                <ul>
+                    <li>多种先进的梯度提升算法对比</li>
+                    <li>深入的特征工程实践</li>
+                    <li>模型融合策略提升预测精度</li>
+                    <li>完整的数据处理和分析流程</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="architecture">
+            <h2>🏗️ 系统架构</h2>
+
+            <h3>整体流程图</h3>
+            <div class="mermaid">
+graph TB
+    A[原始数据<br/>used_car_train_*.csv] --> B[数据探索分析<br/>view_data.py]
+    A --> C[数据预处理<br/>data_preprocessing.py]
+    A --> D[特征工程<br/>feature_engineering_and_catboost.py]
+
+    C --> E[预处理数据<br/>processed_data/]
+    D --> F[增强特征数据<br/>fe_*.joblib]
+
+    E --> G[XGBoost训练<br/>train_xgboost.py]
+    E --> H[LightGBM训练<br/>train_lightgbm.py]
+    E --> I[CatBoost训练<br/>train_catboost.py]
+    F --> J[高级CatBoost训练<br/>feature_engineering_and_catboost.py]
+
+    G --> K[XGBoost模型<br/>xgboost_model.joblib]
+    H --> L[LightGBM模型<br/>lightgbm_model.txt]
+    I --> M[CatBoost模型<br/>catboost_model.cbm]
+    J --> N[FE CatBoost模型<br/>fe_catboost_model.cbm]
+
+    K --> O[XGBoost预测<br/>submit_result-xgboost.csv]
+    L --> P[LightGBM预测<br/>lightgbm_submit_result.csv]
+    M --> Q[CatBoost预测<br/>catboost_submit_result.csv]
+    N --> R[FE CatBoost预测<br/>fe_catboost_submit_result.csv]
+
+    O --> S[模型融合<br/>model_ensemble.py]
+    P --> S
+    S --> T[最终预测结果<br/>submit_result.csv]
+
+    style A fill:#e1f5ff
+    style K fill:#ffe1e1
+    style L fill:#e1ffe1
+    style M fill:#ffe1ff
+    style N fill:#fff5e1
+    style S fill:#f0e1ff
+    style T fill:#e1f5e1
+            </div>
+
+            <h3>数据处理流程</h3>
+            <div class="mermaid">
+graph LR
+    A[原始CSV] --> B[读取数据<br/>sep=' ']
+    B --> C[日期处理<br/>YYYYMMDD → datetime]
+    C --> D[缺失值处理<br/>标记+填充]
+    D --> E[分类特征编码<br/>Label Encoding]
+    E --> F[特征工程<br/>交互/统计/频率编码]
+    F --> G[数据分割<br/>Train/Val/Test]
+
+    style A fill:#e1f5ff
+    style G fill:#e1f5e1
+            </div>
+
+            <h3>模型架构对比</h3>
+            <div class="mermaid">
+graph TB
+    subgraph XGBoost["XGBoost"]
+        X1[预编码分类特征]
+        X2[树模型集成]
+        X3[MAE评估]
+    end
+
+    subgraph LightGBM["LightGBM"]
+        L1[预编码分类特征]
+        L2[Leaf-wise生长]
+        L3[MAE评估]
+    end
+
+    subgraph CatBoost["CatBoost"]
+        C1[原生分类特征]
+        C2[有序提升]
+        C3[MAE评估]
+    end
+
+    subgraph FE_CatBoost["特征工程+CatBoost"]
+        F1[时间/统计/交互特征]
+        F2[原生分类特征]
+        F3[最佳性能]
+    end
+
+    X1 --> X2 --> X3
+    L1 --> L2 --> L3
+    C1 --> C2 --> C3
+    F1 --> F2 --> F3
+
+    style X3 fill:#ffe1e1
+    style L3 fill:#e1ffe1
+    style C3 fill:#ffe1ff
+    style F3 fill:#e1f5e1
+            </div>
+        </section>
+
+        <section id="data">
+            <h2>📁 数据说明</h2>
+
+            <h3>数据集信息</h3>
+            <table>
+                <tr>
+                    <th>文件名</th>
+                    <th>用途</th>
+                    <th>格式</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>used_car_train_20200313.csv</td>
+                    <td>训练数据</td>
+                    <td>空格分隔</td>
+                    <td>包含价格标签</td>
+                </tr>
+                <tr>
+                    <td>used_car_testB_20200421.csv</td>
+                    <td>测试数据</td>
+                    <td>空格分隔</td>
+                    <td>用于预测</td>
+                </tr>
+                <tr>
+                    <td>used_car_sample_submit.csv</td>
+                    <td>提交样例</td>
+                    <td>CSV</td>
+                    <td>标准格式</td>
+                </tr>
+            </table>
+
+            <div class="warning-box">
+                <strong>⚠️ 重要提示：</strong> 数据文件使用<strong>空格作为分隔符</strong>，读取时需指定 <code>sep=' '</code> 参数。
+            </div>
+
+            <h3>主要特征字段</h3>
+            <table>
+                <tr>
+                    <th>字段名</th>
+                    <th>类型</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>SaleID</td>
+                    <td>数值</td>
+                    <td>唯一标识符</td>
+                </tr>
+                <tr>
+                    <td>price</td>
+                    <td>数值</td>
+                    <td>交易价格（目标变量）</td>
+                </tr>
+                <tr>
+                    <td>regDate</td>
+                    <td>日期</td>
+                    <td>注册日期，格式YYYYMMDD</td>
+                </tr>
+                <tr>
+                    <td>creatDate</td>
+                    <td>日期</td>
+                    <td>创建日期，格式YYYYMMDD</td>
+                </tr>
+                <tr>
+                    <td>brand</td>
+                    <td>分类</td>
+                    <td>汽车品牌</td>
+                </tr>
+                <tr>
+                    <td>model</td>
+                    <td>分类</td>
+                    <td>车型型号</td>
+                </tr>
+                <tr>
+                    <td>bodyType</td>
+                    <td>分类</td>
+                    <td>车身类型</td>
+                </tr>
+                <tr>
+                    <td>fuelType</td>
+                    <td>分类</td>
+                    <td>燃油类型</td>
+                </tr>
+                <tr>
+                    <td>gearbox</td>
+                    <td>分类</td>
+                    <td>变速箱类型</td>
+                </tr>
+                <tr>
+                    <td>power</td>
+                    <td>数值</td>
+                    <td>发动机功率</td>
+                </tr>
+                <tr>
+                    <td>kilometer</td>
+                    <td>数值</td>
+                    <td>行驶里程</td>
+                </tr>
+                <tr>
+                    <td>v_0 ~ v_14</td>
+                    <td>数值</td>
+                    <td>匿名特征</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="workflow">
+            <h2>⚙️ 工作流程</h2>
+
+            <h3>步骤 1: 数据探索分析 (EDA)</h3>
+            <div class="mermaid">
+graph LR
+    A[view_data.py] --> B[数据概览]
+    A --> C[分布分析]
+    A --> D[相关性分析]
+    A --> E[可视化生成]
+
+    B --> F[price分布图]
+    C --> G[品牌分布图]
+    D --> H[相关性热力图]
+    E --> I[特征关系图]
+            </div>
+
+            <pre><code># 运行命令
+python view_data.py
+
+# 生成文件
+# - price_distribution.png
+# - brand_distribution.png
+# - correlation_heatmap.png
+# - price_vs_*.png</code></pre>
+
+            <h3>步骤 2: 数据预处理</h3>
+            <div class="mermaid">
+graph TB
+    A[data_preprocessing.py] --> B[日期特征提取]
+    A --> C[缺失值处理]
+    A --> D[标签编码]
+    A --> E[数据分割]
+
+    B --> F[年/月/日<br/>车龄计算]
+    C --> G[中位数填充]
+    D --> H[LabelEncoder]
+    E --> I[80%训练 / 20%验证]
+
+    F --> J[保存至<br/>processed_data/]
+    G --> J
+    H --> J
+    I --> J
+            </div>
+
+            <pre><code># 运行命令
+python data_preprocessing.py
+
+# 生成文件 (processed_data/目录)
+# - X_train.joblib, X_val.joblib
+# - y_train.joblib, y_val.joblib
+# - test_data.joblib, sale_ids.joblib
+# - label_encoders.joblib</code></pre>
+
+            <h3>步骤 3: 高级特征工程</h3>
+            <div class="mermaid">
+graph TB
+    A[feature_engineering_and_catboost.py] --> B[时间特征]
+    A --> C[车辆特征]
+    A --> D[统计特征]
+    A --> E[编码特征]
+
+    B --> B1[车龄天/年]
+    B --> B2[年龄段]
+    B --> B3[季节特征]
+    B --> B4[年均里程]
+
+    C --> C1[缺失标记]
+    C --> C2[特征交互]
+    C --> C3[异常值处理]
+
+    D --> D1[品牌价格统计]
+    D --> D2[车型价格统计]
+    D --> D3[年龄段价格统计]
+
+    E --> E1[频率编码]
+    E --> E2[分类特征转换]
+
+    B1 --> F[CatBoost训练]
+    B2 --> F
+    B3 --> F
+    B4 --> F
+    C1 --> F
+    C2 --> F
+    C3 --> F
+    D1 --> F
+    D2 --> F
+    D3 --> F
+    E1 --> F
+    E2 --> F
+            </div>
+
+            <h3>步骤 4: 模型训练</h3>
+
+            <h4>4.1 XGBoost 训练</h4>
+            <pre><code>python train_xgboost.py
+
+# 模型参数
+params = {
+    'objective': 'reg:squarederror',
+    'learning_rate': 0.01,
+    'max_depth': 6,
+    'n_estimators': 8000,
+    'eval_metric': 'mae',
+    'early_stopping_rounds': 100
+}
+
+# 输出
+# - processed_data/xgboost_model.joblib
+# - submit_result-xgboost.csv
+# - prediction_vs_actual.png
+# - feature_importance.png</code></pre>
+
+            <h4>4.2 LightGBM 训练</h4>
+            <pre><code>python train_lightgbm.py
+
+# 模型参数
+params = {
+    'objective': 'regression',
+    'metric': 'mae',
+    'learning_rate': 0.01,
+    'num_leaves': 31,
+    'max_depth': 6,
+    'feature_fraction': 0.8,
+    'bagging_fraction': 0.8
+}
+
+# 输出
+# - processed_data/lightgbm_model.txt
+# - lightgbm_submit_result.csv
+# - lightgbm_prediction_vs_actual.png
+# - lightgbm_feature_importance.png</code></pre>
+
+            <h4>4.3 CatBoost 训练</h4>
+            <pre><code>python train_catboost.py
+
+# 模型参数
+params = {
+    'iterations': 20000,
+    'learning_rate': 0.01,
+    'depth': 6,
+    'l2_leaf_reg': 3,
+    'loss_function': 'MAE',
+    'eval_metric': 'MAE'
+}
+
+# 输出
+# - processed_data/catboost_model.cbm
+# - catboost_submit_result.csv
+# - catboost_prediction_vs_actual.png
+# - catboost_feature_importance.csv</code></pre>
+
+            <h3>步骤 5: 模型融合</h3>
+            <div class="mermaid">
+graph LR
+    A[XGBoost预测] --> D[加权平均]
+    B[LightGBM预测] --> D
+    C[权重可调] --> D
+
+    D --> E[融合预测结果]
+
+    style D fill:#f0e1ff
+    style E fill:#e1f5e1
+            </div>
+
+            <pre><code>python model_ensemble.py
+
+# 默认权重: XGBoost 50%, LightGBM 50%
+ensemble_pred = 0.5 * xgb_pred + 0.5 * lgb_pred
+
+# 可调整权重优化性能
+weights = (0.6, 0.4)  # XGBoost 60%, LightGBM 40%
+
+# 输出
+# - submit_result.csv (最终融合结果)
+# - ensemble_analysis.png</code></pre>
+        </section>
+
+        <section id="features">
+            <h2>🔧 特征工程详解</h2>
+
+            <h3>特征类别</h3>
+
+            <h4>1. 时间特征</h4>
+            <table>
+                <tr>
+                    <th>特征名</th>
+                    <th>计算方式</th>
+                    <th>作用</th>
+                </tr>
+                <tr>
+                    <td>vehicle_age_days</td>
+                    <td>creatDate - regDate</td>
+                    <td>车辆使用天数</td>
+                </tr>
+                <tr>
+                    <td>vehicle_age_years</td>
+                    <td>vehicle_age_days / 365</td>
+                    <td>车辆使用年数</td>
+                </tr>
+                <tr>
+                    <td>reg_year/month/day</td>
+                    <td>日期分解</td>
+                    <td>注册时间信息</td>
+                </tr>
+                <tr>
+                    <td>creat_year/month/day</td>
+                    <td>日期分解</td>
+                    <td>创建时间信息</td>
+                </tr>
+                <tr>
+                    <td>is_new_car</td>
+                    <td>vehicle_age_years &lt; 1</td>
+                    <td>新车标记</td>
+                </tr>
+                <tr>
+                    <td>reg_season</td>
+                    <td>month转换</td>
+                    <td>注册季节</td>
+                </tr>
+                <tr>
+                    <td>km_per_year</td>
+                    <td>kilometer / vehicle_age_years</td>
+                    <td>年均行驶里程</td>
+                </tr>
+                <tr>
+                    <td>age_segment</td>
+                    <td>年龄段分桶</td>
+                    <td>车龄分组</td>
+                </tr>
+            </table>
+
+            <h4>2. 车辆特征</h4>
+            <table>
+                <tr>
+                    <th>特征名</th>
+                    <th>计算方式</th>
+                    <th>作用</th>
+                </tr>
+                <tr>
+                    <td>{feature}_missing</td>
+                    <td>isnull()标记</td>
+                    <td>缺失值指示</td>
+                </tr>
+                <tr>
+                    <td>power_displacement_ratio</td>
+                    <td>power / (v_0 + 1)</td>
+                    <td>功率排量比</td>
+                </tr>
+                <tr>
+                    <td>brand_model</td>
+                    <td>brand + '_' + model</td>
+                    <td>品牌车型组合</td>
+                </tr>
+                <tr>
+                    <td>power_model</td>
+                    <td>power + model_num</td>
+                    <td>功率车型组合</td>
+                </tr>
+                <tr>
+                    <td>{col}_outlier</td>
+                    <td>IQR异常值检测</td>
+                    <td>异常值标记</td>
+                </tr>
+            </table>
+
+            <h4>3. 统计特征</h4>
+            <table>
+                <tr>
+                    <th>特征名</th>
+                    <th>分组维度</th>
+                    <th>统计量</th>
+                </tr>
+                <tr>
+                    <td>brand_price_mean/median/std</td>
+                    <td>品牌</td>
+                    <td>价格统计</td>
+                </tr>
+                <tr>
+                    <td>brand_price_count</td>
+                    <td>品牌</td>
+                    <td>品牌车辆数</td>
+                </tr>
+                <tr>
+                    <td>model_price_mean/median/std</td>
+                    <td>车型</td>
+                    <td>价格统计</td>
+                </tr>
+                <tr>
+                    <td>age_price_mean/median/std</td>
+                    <td>年龄段</td>
+                    <td>价格统计</td>
+                </tr>
+                <tr>
+                    <td>brand_price_ratio</td>
+                    <td>品牌/总体均值</td>
+                    <td>相对价格</td>
+                </tr>
+            </table>
+
+            <div class="info-box">
+                <strong>💡 数据泄露防护：</strong> 所有统计特征仅使用训练数据计算，然后合并到测试集，避免信息泄露。
+            </div>
+
+            <h4>4. 编码特征</h4>
+            <table>
+                <tr>
+                    <th>编码方式</th>
+                    <th>应用特征</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>频率编码</td>
+                    <td>model, brand, bodyType等</td>
+                    <td>类别频率转换</td>
+                </tr>
+                <tr>
+                    <td>标签编码</td>
+                    <td>全部分类特征</td>
+                    <td>用于XGBoost/LightGBM</td>
+                </tr>
+                <tr>
+                    <td>原生支持</td>
+                    <td>CatBoost</td>
+                    <td>无需预处理</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="models">
+            <h2>🤖 模型说明</h2>
+
+            <h3>模型对比</h3>
+            <table>
+                <tr>
+                    <th>模型</th>
+                    <th>优势</th>
+                    <th>适用场景</th>
+                    <th>分类特征处理</th>
+                </tr>
+                <tr>
+                    <td>XGBoost</td>
+                    <td>成熟稳定，广泛使用</td>
+                    <td>结构化数据</td>
+                    <td>需要预编码</td>
+                </tr>
+                <tr>
+                    <td>LightGBM</td>
+                    <td>训练速度快，内存效率高</td>
+                    <td>大规模数据</td>
+                    <td>需要预编码</td>
+                </tr>
+                <tr>
+                    <td>CatBoost</td>
+                    <td>原生支持分类特征</td>
+                    <td>多分类变量</td>
+                    <td>原生支持</td>
+                </tr>
+            </table>
+
+            <h3>模型超参数</h3>
+
+            <h4>XGBoost 核心参数</h4>
+            <pre><code>{
+    'learning_rate': 0.01,        # 学习率
+    'max_depth': 6,               # 树深度
+    'n_estimators': 8000,         # 迭代次数
+    'subsample': 0.8,             # 行采样
+    'colsample_bytree': 0.8,      # 列采样
+    'early_stopping_rounds': 100  # 早停
+}</code></pre>
+
+            <h4>LightGBM 核心参数</h4>
+            <pre><code>{
+    'learning_rate': 0.01,        # 学习率
+    'num_leaves': 31,             # 叶子节点数
+    'max_depth': 6,               # 树深度
+    'feature_fraction': 0.8,      # 特征采样
+    'bagging_fraction': 0.8,      # 数据采样
+    'bagging_freq': 5,            # bagging频率
+    'lambda_l1': 0.1,             # L1正则
+    'lambda_l2': 0.1              # L2正则
+}</code></pre>
+
+            <h4>CatBoost 核心参数</h4>
+            <pre><code>{
+    'iterations': 15000-20000,    # 迭代次数
+    'learning_rate': 0.01,        # 学习率
+    'depth': 6,                   # 树深度
+    'l2_leaf_reg': 3,             # L2正则
+    'bootstrap_type': 'Bayesian', # 采样方式
+    'loss_function': 'MAE',       # 损失函数
+    'od_wait': 100                # 早停等待
+}</code></pre>
+        </section>
+
+        <section id="results">
+            <h2>📈 模型性能</h2>
+
+            <div class="success-box">
+                <h3>最佳模型：特征工程 + CatBoost</h3>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-label">平均绝对误差 (MAE)</div>
+                    <div class="stat-value">521.15</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">均方根误差 (RMSE)</div>
+                    <div class="stat-value">1284.19</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">决定系数 (R²)</div>
+                    <div class="stat-value">0.9699</div>
+                </div>
+            </div>
+
+            <h3>性能对比表</h3>
+            <table>
+                <tr>
+                    <th>模型</th>
+                    <th>MAE ↓</th>
+                    <th>RMSE ↓</th>
+                    <th>R² ↑</th>
+                    <th>特征工程</th>
+                </tr>
+                <tr>
+                    <td>XGBoost</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>基础</td>
+                </tr>
+                <tr>
+                    <td>LightGBM</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>基础</td>
+                </tr>
+                <tr>
+                    <td>CatBoost</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>基础</td>
+                </tr>
+                <tr>
+                    <td><strong>FE + CatBoost</strong></td>
+                    <td><strong>521.15</strong></td>
+                    <td><strong>1284.19</strong></td>
+                    <td><strong>0.9699</strong></td>
+                    <td><strong>高级</strong></td>
+                </tr>
+            </table>
+
+            <div class="info-box">
+                <strong>💡 性能提升关键：</strong>
+                <ul>
+                    <li>深入的时间特征工程（车龄、季节、年均里程）</li>
+                    <li>统计特征捕获群体效应（品牌/车型价格统计）</li>
+                    <li>特征交互挖掘非线性关系</li>
+                    <li>CatBoost原生处理分类特征的优势</li>
+                </ul>
+            </div>
+
+            <h3>特征重要性 Top 10</h3>
+            <table>
+                <tr>
+                    <th>排名</th>
+                    <th>特征</th>
+                    <th>重要性</th>
+                    <th>特征类型</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>vehicle_age_days</td>
+                    <td>高</td>
+                    <td>时间特征</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>brand_price_mean</td>
+                    <td>高</td>
+                    <td>统计特征</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>power</td>
+                    <td>中高</td>
+                    <td>原始特征</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>km_per_year</td>
+                    <td>中高</td>
+                    <td>衍生特征</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>model_price_mean</td>
+                    <td>中</td>
+                    <td>统计特征</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="usage">
+            <h2>🚀 使用说明</h2>
+
+            <h3>快速开始</h3>
+
+            <h4>1. 环境准备</h4>
+            <pre><code># 安装依赖
+pip install pandas numpy scikit-learn
+pip install xgboost lightgbm catboost
+pip install matplotlib seaborn joblib</code></pre>
+
+            <h4>2. 完整流程</h4>
+            <pre><code># 步骤1: 数据探索（可选）
+python view_data.py
+
+# 步骤2: 数据预处理
+python data_preprocessing.py
+
+# 步骤3: 训练模型（选择一个或多个）
+python train_xgboost.py
+python train_lightgbm.py
+python train_catboost.py
+
+# 步骤4: 高级特征工程（推荐）
+python feature_engineering_and_catboost.py
+
+# 步骤5: 模型融合（可选）
+python model_ensemble.py
+
+# 步骤6: 使用已训练模型预测
+python predict_catboost.py</code></pre>
+
+            <h3>文件结构</h3>
+            <pre><code>Case-UsedCarPricePrediction/
+├── data/                              # 原始数据
+│   ├── used_car_train_20200313.csv
+│   ├── used_car_testB_20200421.csv
+│   └── used_car_sample_submit.csv
+│
+├── processed_data/                     # 处理后数据
+│   ├── X_train.joblib, X_val.joblib
+│   ├── y_train.joblib, y_val.joblib
+│   ├── test_data.joblib, sale_ids.joblib
+│   ├── label_encoders.joblib
+│   ├── xgboost_model.joblib
+│   ├── lightgbm_model.txt
+│   ├── catboost_model.cbm
+│   └── fe_catboost_model.cbm
+│
+├── scripts/                            # Python脚本
+│   ├── view_data.py                   # 数据探索
+│   ├── data_preprocessing.py          # 数据预处理
+│   ├── feature_engineering_and_catboost.py  # 特征工程
+│   ├── train_xgboost.py               # XGBoost训练
+│   ├── train_lightgbm.py              # LightGBM训练
+│   ├── train_catboost.py              # CatBoost训练
+│   ├── model_ensemble.py              # 模型融合
+│   └── predict_catboost.py            # 预测
+│
+├── results/                            # 结果文件
+│   ├── submit_result-xgboost.csv
+│   ├── lightgbm_submit_result.csv
+│   ├── catboost_submit_result.csv
+│   ├── fe_catboost_submit_result.csv
+│   ├── submit_result.csv              # 融合结果
+│   └── *.png                          # 可视化图表
+│
+└── docs/                               # 文档
+    ├── 特征工程.md
+    ├── CLAUDE.md
+    └── 项目文档.html</code></pre>
+
+            <h3>常见问题</h3>
+
+            <div class="warning-box">
+                <strong>Q: 数据读取失败？</strong><br>
+                A: 确保使用 <code>sep=' '</code> 参数读取CSV文件，数据使用空格分隔。
+            </div>
+
+            <div class="warning-box">
+                <strong>Q: 中文显示乱码？</strong><strong>A: 确保 matplotlib 配置了中文字体：</strong><br>
+                <pre><code>plt.rcParams['font.sans-serif'] = ['SimHei']
+plt.rcParams['axes.unicode_minus'] = False</code></pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Q: CatBoost 分类特征报错？</strong><br>
+                A: 确保分类特征转换为字符串类型，且没有NaN值。
+            </div>
+
+            <div class="info-box">
+                <strong>Q: 如何提高模型性能？</strong><br>
+                A: 尝试以下方法：
+                <ul>
+                    <li>使用特征工程流程 <code>feature_engineering_and_catboost.py</code></li>
+                    <li>调整模型超参数</li>
+                    <li>尝试不同的模型融合权重</li>
+                    <li>分析特征重要性，优化特征选择</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #e0e0e0; text-align: center; color: #666;">
+            <p>📄 二手车价格预测项目文档 | 基于机器学习的完整工程实践</p>
+            <p>🗓️ 生成时间: <script>document.write(new Date().toLocaleDateString('zh-CN'));</script></p>
+        </footer>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>

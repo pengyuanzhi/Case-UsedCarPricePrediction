@@ -1,0 +1,103 @@
+.qodo
+
+# ====================
+# 模型文件
+# ====================
+submission/user_data/models/*.cbm
+submission/user_data/models/*.joblib
+submission/user_data/models/model_*
+*.cbm
+*.joblib
+*.pkl
+*.pickle
+
+# ====================
+# 数据文件（大文件）
+# ====================
+submission/data/*.csv
+*.csv
+!submission/data/.gitkeep
+
+# ====================
+# 预测结果
+# ====================
+submission/prediction_result/*.csv
+prediction_result/*.csv
+predictions.csv
+submit*.csv
+
+# ====================
+# Python 编译文件
+# ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ====================
+# 虚拟环境
+# ====================
+venv/
+env/
+ENV/
+.venv/
+*.venv
+
+# ====================
+# IDE 配置
+# ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# ====================
+# Jupyter Notebook
+# ====================
+.ipynb_checkpoints/
+*.ipynb
+
+# ====================
+# 临时文件
+# ====================
+*.log
+*.tmp
+*.temp
+*.cache
+*.h5
+*.keras
+
+# ====================
+# 实验脚本
+# ====================
+*_test.py
+*_old.py
+*_backup.py
+experiment_*.py
+debug_*.py
+
+# ====================
+# 系统文件
+# ====================
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ====================
+# CatBoost 特定
+# ====================
+catboost_info/
+catboost_training_log
+*.catboost_info
